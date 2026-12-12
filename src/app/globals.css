@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #000;
+  color: #f4f4f5;
+}
+
+/* linha roxa percorrendo a borda do card de projeto aberto */
+.card-trace {
+  animation: card-trace 5s linear infinite;
+}
+
+@keyframes card-trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+::selection {
+  background: #a78bfa;
+  color: #05080c;
+}

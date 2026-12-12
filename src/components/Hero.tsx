@@ -1,0 +1,144 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+
+const BLUE = "#6fa3c7";
+const ease = [0.22, 1, 0.36, 1] as const;
+
+const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const circleRef = useRef<SVGCircleElement>(null);
+  const svgSize = useRef({ w: 1440, h: 900 });
+
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  // Azul invadindo a partir do canto inferior direito, preso ao scroll.
+  const paint = (progress: number) => {
+    const c = circleRef.current;
+    if (!c) return;
+    const { w, h } = svgSize.current;
+    const t = smooth(clamp(progress / 0.95));
+    c.setAttribute("cx", String(w));
+    c.setAttribute("cy", String(h));
+    c.setAttribute("r", String(t * Math.hypot(w, h) * 1.2));
+  };
+
+  useEffect(() => {
+    const measure = () => {
+      svgSize.current = { w: window.innerWidth, h: window.innerHeight };
+      paint(p.get());
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useMotionValueEvent(p, "change", paint);
+
+  const bg = useTransform(p, [0, 0.35], ["#000000", "#06131d"]);
+  const nameOpacity = useTransform(p, [0.05, 0.55], [1, 0]);
+  const nameY = useTransform(p, [0, 0.6], [0, -40]);
+  const hintOpacity = useTransform(p, [0, 0.12], [1, 0]);
+
+  // Eraser: apaga a foto de baixo para cima.
+  const eraser = useTransform(p, (v) => {
+    const s = -25 + 125 * clamp(v / 0.7);
+    return `linear-gradient(to top, transparent ${s}%, #000 ${s + 25}%)`;
+  });
+
+  return (
+    <section id="inicio" ref={ref} className="relative h-[200vh]">
+      <motion.div style={{ backgroundColor: bg }} className="sticky top-0 h-screen overflow-hidden">
+        {/* painel azul + foto */}
+        <div className="absolute inset-y-0 left-0 w-full bg-brand md:w-[40%]" />
+        <motion.div
+          style={{ maskImage: eraser, WebkitMaskImage: eraser }}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease, delay: 0.2 }}
+          className="absolute left-0 top-[18%] flex h-[62%] w-full items-center justify-center md:top-[12%] md:h-[76%] md:w-[40%]"
+        >
+          <div className="relative aspect-[4/5] h-full max-w-[80%] overflow-hidden rounded-sm">
+            <Image
+              src="/foto.jpeg"
+              alt="Foto de Kauê Victor"
+              fill
+              priority
+              unoptimized
+              className="object-cover"
+            />
+          </div>
+        </motion.div>
+
+        {/* líquido azul */}
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+          <defs>
+            <filter id="liquid" x="-20%" y="-20%" width="140%" height="140%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.006 0.01" numOctaves="2" seed="7" result="n" />
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="170" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+          <g filter="url(#liquid)">
+            <circle ref={circleRef} r="0" fill={BLUE} />
+          </g>
+        </svg>
+
+        {/* texto */}
+        <motion.div
+          style={{ opacity: nameOpacity, y: nameY }}
+          className="relative z-10 flex h-full flex-col justify-end px-6 pb-24 md:ml-[40%] md:justify-center md:px-14 md:pb-0"
+        >
+          <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-black leading-[0.9] tracking-tight text-white">
+            {["Kauê", "Victor"].map((word, i) => (
+              <span key={word} className="block overflow-hidden pb-[0.08em]">
+                <motion.span
+                  className="block"
+                  initial={{ y: "110%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 1.1, ease, delay: 0.3 + i * 0.15 }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease, delay: 0.9 }}
+            className="mt-6 max-w-md text-base text-neutral-300 md:text-lg"
+          >
+            Oi! Bem-vindo ao meu portfólio! Aqui você poderá conhecer melhor meus projetos, experiências profissionais, habilidades e minha trajetória no desenvolvimento de software e Automação. Fique à vontade para conhecer um pouco mais sobre mim e meu trabalho!
+          </motion.p>
+        </motion.div>
+
+        {/* indicação de scroll */}
+        <motion.div
+          style={{ opacity: hintOpacity }}
+          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 md:left-auto md:right-14 md:translate-x-0"
+        >
+          <motion.div
+            animate={{ opacity: [1, 0.2, 1] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-3 whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em] text-white/80 md:text-base"
+          >
+          Role para continuar
+          <motion.span
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            aria-hidden
+          >
+            ↓
+          </motion.span>
+          </motion.div>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}

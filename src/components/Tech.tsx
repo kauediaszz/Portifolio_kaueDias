@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { techGroups } from "@/data/content";
+import { techIcons } from "@/data/techIcons";
+import NeoButton from "./NeoButton";
+import Reveal from "./Reveal";
+
+export default function Tech() {
+  const [index, setIndex] = useState(0);
+  const [dir, setDir] = useState(1);
+  const group = techGroups[index];
+
+  const select = (i: number) => {
+    setDir(i >= index ? 1 : -1);
+    setIndex(i);
+  };
+
+  return (
+    <section id="tecnologias" className="bg-brand px-6 py-28 text-ink md:px-14">
+      <div className="mx-auto max-w-6xl">
+        <Reveal from="left">
+          <p className="font-mono text-sm uppercase tracking-widest">02 / Competências</p>
+          <h2 className="mt-3 text-5xl font-black tracking-tight md:text-7xl">
+            Tecnologias <span className="font-script font-normal italic">&amp; ferramentas</span>
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.15} className="mt-10 flex flex-wrap gap-4">
+          {techGroups.map((g, i) => (
+            <NeoButton key={g.id} shadow="#05080c" active={i === index} onClick={() => select(i)}>
+              {g.title}
+            </NeoButton>
+          ))}
+        </Reveal>
+
+        <div className="mt-14 min-h-[260px]">
+          <AnimatePresence mode="wait" custom={dir}>
+            <motion.div
+              key={group.id}
+              custom={dir}
+              variants={{
+                enter: (d: number) => ({ opacity: 0, x: 80 * d }),
+                show: { opacity: 1, x: 0 },
+                exit: (d: number) => ({ opacity: 0, x: -80 * d }),
+              }}
+              initial="enter"
+              animate="show"
+              exit="exit"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <h3 className="font-script text-4xl italic md:text-5xl">{group.title}</h3>
+              <ul className="mt-8 flex flex-wrap gap-3">
+                {group.items.map((key, i) => {
+                  const t = techIcons[key];
+                  return (
+                    <motion.li
+                      key={key}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + i * 0.04, duration: 0.5 }}
+                      whileHover={{ y: -4, rotate: -1.5 }}
+                      className="flex items-center gap-2.5 rounded-full border-2 border-ink bg-ink/5 py-1.5 pl-1.5 pr-5 text-lg font-semibold"
+                    >
+                      {/* fundo escuro pra cor do ícone não sumir no azul */}
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink" aria-hidden>
+                        {t.path ? (
+                          <svg viewBox={t.viewBox} className="h-5 w-5" fill={t.color}>
+                            <path d={t.path} />
+                          </svg>
+                        ) : (
+                          <span className="text-sm font-black" style={{ color: t.color }}>
+                            {t.name[0]}
+                          </span>
+                        )}
+                      </span>
+                      {t.name}
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}

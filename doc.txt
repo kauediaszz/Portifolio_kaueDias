@@ -1,0 +1,190 @@
+Portfólio Pessoal — Brainstorm e Conceito Inicial
+
+Status: Brainstorm / Concepção
+Objetivo: Desenvolver um portfólio pessoal moderno, interativo, dinâmico e com forte identidade visual.
+
+1. Conceito geral
+
+O portfólio deve apresentar minha identidade como desenvolvedor, minhas competências técnicas, projetos desenvolvidos e experiências profissionais.
+
+A experiência deve ser visualmente marcante, utilizando animações vinculadas à rolagem da página, transições suaves e elementos interativos.
+
+Estilos e efeitos visuais desejados
+
+Scroll Reveal: elementos aparecem gradualmente durante a rolagem.
+
+Fade In on Scroll: elementos surgem com efeitos de transparência.
+
+Slide In on Scroll: elementos entram deslizando de diferentes direções.
+
+Parallax Scrolling: imagens e elementos se movimentam em velocidades diferentes.
+
+Scroll-driven Animation: animações controladas pelo progresso da rolagem.
+
+Sticky Scroll: elementos permanecem fixos enquanto outros conteúdos passam.
+
+Esses efeitos devem ser distribuídos estrategicamente, evitando excesso de animações e mantendo uma experiência fluida.
+
+2. Navegação (Navbar)
+
+Criar uma navbar moderna e interativa, com destaque especial para a navegação entre os projetos.
+
+Comportamento dos elementos
+
+Os itens devem apresentar uma pequena expansão ao passar o mouse.
+
+Ao clicar em um projeto, o item selecionado deve crescer significativamente.
+
+Os demais projetos devem se reorganizar visualmente como cartas empilhadas.
+
+As cartas não selecionadas devem ficar próximas umas das outras, deixando parte de cada uma visível.
+
+A interação deve transmitir a sensação de um conjunto de cartas físicas.
+
+Mais sobre mim
+
+A opção "Mais sobre mim" será a única seção que abrirá uma página separada das demais.
+
+As outras áreas serão apresentadas dentro da experiência principal, com navegação e rolagem contínuas.
+
+3. Estrutura da página principal
+
+Seção 01 — Início / Apresentação
+
+Primeira tela do portfólio.
+
+Elementos:
+
+Meu nome: Kauê Victor.
+
+Fotografia pessoal em destaque.
+
+Apresentação profissional: quem sou e o que faço.
+
+Pequena introdução sobre o conteúdo do portfólio.
+
+Indicação visual de que o visitante deve continuar rolando a página.
+
+A seção deve causar uma boa primeira impressão e apresentar minha identidade profissional.
+
+Seção 02 — Tecnologias e competências
+
+Ao rolar a página, o visitante encontrará minhas principais competências técnicas, divididas em três categorias:
+
+Front-end
+
+Tecnologias e ferramentas nas quais possuo maior aptidão nessa área.
+
+Back-end
+
+Linguagens, frameworks e tecnologias de desenvolvimento de aplicações e serviços.
+
+Infra & Cloud
+
+Ferramentas, serviços em nuvem, infraestrutura e tecnologias relacionadas.
+
+A apresentação deve ser visualmente dinâmica, com animações de entrada e transições entre as categorias.
+
+Seção 03 — Projetos
+
+Área dedicada à apresentação dos projetos desenvolvidos.
+
+Os projetos devem ser apresentados em formato de cartas interativas.
+
+Comportamento das cartas
+
+Cada projeto terá sua própria carta.
+
+Ao selecionar uma carta, ela deverá crescer e ganhar destaque.
+
+As demais cartas deverão se aproximar, permanecendo parcialmente visíveis.
+
+A interação deverá proporcionar uma sensação de profundidade e empilhamento.
+
+O conteúdo da carta selecionada deverá apresentar informações sobre o projeto.
+
+Links e status
+
+Os projetos terão diferentes estados:
+
+Projetos principais: apresentar link para acessar o repositório no GitHub.
+
+Projetos em desenvolvimento: apresentar a identificação "Em andamento".
+
+Projetos que ainda não possuem repositório público: não exibir links inexistentes.
+
+A seleção de projetos deverá ser intuitiva e visualmente agradável.
+
+4. Seção de carreira e experiências
+
+Após a apresentação dos projetos, haverá uma chamada visual de destaque:
+
+"Veja por onde eu já passei"
+
+Logo abaixo, o título da seção:
+
+Minha carreira e experiências
+
+Essa área apresentará minha trajetória profissional, empresas pelas quais passei, atividades desenvolvidas e experiências relevantes.
+
+A apresentação deve manter a identidade visual do restante do portfólio.
+
+5. Seção de contato
+
+Última seção da página principal.
+
+Objetivo: facilitar o contato profissional e incentivar recrutadores, empresas e desenvolvedores a entrarem em contato.
+
+Deverá contemplar os canais de contato e redes profissionais relevantes.
+
+6. Página separada — Mais sobre mim
+
+Essa será a única página independente da experiência principal.
+
+Conteúdo
+
+Apresentação pessoal mais aprofundada.
+
+Textos dinâmicos e interativos.
+
+Elementos visuais animados.
+
+Área de mídia com vídeo relacionado a uma música favorita.
+
+Experiências, gostos pessoais e características que ajudem a apresentar minha personalidade além do perfil profissional.
+
+Mídia e música
+
+A página deverá conter um espaço dedicado a uma música favorita, utilizando um componente de mídia em vídeo.
+
+A apresentação deve ser integrada ao design, sem parecer um elemento incorporado de maneira isolada.
+
+Textos dinâmicos
+
+Os textos devem utilizar animações e transições para tornar a leitura mais interessante, acompanhando a identidade visual da página.
+
+7. Diretrizes de experiência e animação
+
+A experiência deve seguir alguns princípios:
+
+Animações devem acompanhar a navegação e a rolagem.
+
+Transições devem ser suaves e naturais.
+
+Elementos interativos devem apresentar feedback visual.
+
+Cartas de projetos devem ter comportamento diferenciado quando selecionadas.
+
+O conteúdo deve ser organizado em uma hierarquia visual clara.
+
+A experiência deve funcionar em desktop e dispositivos móveis.
+
+Animações não devem prejudicar o desempenho ou a acessibilidade.
+
+8. Tecnologias
+
+Será uma aplicação criada apenas com front-end pelo esperado
+utilizará 
+react
+tailwind - eu acho
+motion - eu acho
