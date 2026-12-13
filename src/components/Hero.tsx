@@ -60,7 +60,9 @@ export default function Hero() {
   });
 
   return (
-    <section id="inicio" ref={ref} className="relative h-[200vh]">
+    // bg-brand no mobile: quando a barra do navegador some, a tela cresce e sobra uma faixa
+    // abaixo do hero (100svh). Com o fundo azul, essa faixa some. Desktop não muda.
+    <section id="inicio" ref={ref} className="relative h-[200vh] bg-brand md:bg-transparent">
       {/* 100svh: no celular ignora a barra do navegador (evita sobra embaixo) */}
       <motion.div style={{ backgroundColor: bg }} className="sticky top-0 h-[100svh] overflow-hidden">
         {/* painel azul + foto */}
