@@ -20,9 +20,12 @@ export default function Tech() {
   };
 
   return (
-    <section id="tecnologias" className="bg-brand px-6 py-28 text-ink md:px-14">
+    // -mt-[70vh] + z-10: começa a subir por cima do hero quando o azul está quase completo,
+    // então o título já aparece embaixo da tela, sem tela vazia no meio.
+    <section id="tecnologias" className="relative z-10 -mt-[70vh] bg-brand px-6 pb-28 pt-8 text-ink md:px-14 md:pt-10">
       <div className="mx-auto max-w-6xl">
-        <Reveal from="left">
+        {/* margin 0px: anima assim que o título encosta na tela */}
+        <Reveal from="left" margin="0px">
           <p className="font-mono text-sm uppercase tracking-widest">{t.tech.eyebrow}</p>
           <h2 className="mt-3 text-4xl font-black tracking-tight md:text-7xl">
             {t.tech.title} <span className="font-script font-normal italic">{t.tech.titleAccent}</span>

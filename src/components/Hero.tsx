@@ -11,6 +11,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
+// Progresso do scroll do hero (0 a 1) em que o azul termina de cobrir a tela.
+// 0.5 = meia tela de rolagem. Tech.tsx usa -mt-[50vh] pra entrar exatamente aqui.
+const FILL_END = 0.5;
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const circleRef = useRef<SVGCircleElement>(null);
@@ -24,7 +28,7 @@ export default function Hero() {
     const c = circleRef.current;
     if (!c) return;
     const { w, h } = svgSize.current;
-    const t = smooth(clamp(progress / 0.95));
+    const t = smooth(clamp(progress / FILL_END));
     c.setAttribute("cx", String(w));
     c.setAttribute("cy", String(h));
     c.setAttribute("r", String(t * Math.hypot(w, h) * 1.2));
@@ -43,20 +47,22 @@ export default function Hero() {
 
   useMotionValueEvent(p, "change", paint);
 
-  const bg = useTransform(p, [0, 0.35], ["#000000", "#06131d"]);
-  const nameOpacity = useTransform(p, [0.05, 0.55], [1, 0]);
-  const nameY = useTransform(p, [0, 0.6], [0, -40]);
-  const hintOpacity = useTransform(p, [0, 0.12], [1, 0]);
+  // Tudo termina até FILL_END; depois disso a seção Tecnologias já sobe por cima (ver Tech.tsx).
+  const bg = useTransform(p, [0, FILL_END * 0.4], ["#000000", "#06131d"]);
+  const nameOpacity = useTransform(p, [0.03, FILL_END * 0.8], [1, 0]);
+  const nameY = useTransform(p, [0, FILL_END], [0, -40]);
+  const hintOpacity = useTransform(p, [0, 0.06], [1, 0]);
 
   // Eraser: apaga a foto de baixo para cima.
   const eraser = useTransform(p, (v) => {
-    const s = -25 + 125 * clamp(v / 0.7);
+    const s = -25 + 125 * clamp(v / (FILL_END * 0.8));
     return `linear-gradient(to top, transparent ${s}%, #000 ${s + 25}%)`;
   });
 
   return (
     <section id="inicio" ref={ref} className="relative h-[200vh]">
-      <motion.div style={{ backgroundColor: bg }} className="sticky top-0 h-screen overflow-hidden">
+      {/* 100svh: no celular ignora a barra do navegador (evita sobra embaixo) */}
+      <motion.div style={{ backgroundColor: bg }} className="sticky top-0 h-[100svh] overflow-hidden">
         {/* painel azul + foto */}
         <div className="absolute inset-y-0 left-0 w-full bg-brand md:w-[40%]" />
         <motion.div
@@ -94,9 +100,10 @@ export default function Hero() {
         {/* texto */}
         <motion.div
           style={{ opacity: nameOpacity, y: nameY }}
-          className="relative z-10 flex h-full flex-col justify-end px-6 pb-32 md:ml-[40%] md:justify-center md:px-14 md:pb-0"
+          className="relative z-10 flex h-full flex-col justify-end px-6 pb-32 md:ml-[40%] md:justify-center md:px-14 md:pb-0 nb:pt-20"
         >
-          <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-black leading-[0.9] tracking-tight text-white">
+          {/* nb: notebook. Nome menor (proporcional à altura) pra não bater na navbar */}
+          <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-black leading-[0.9] tracking-tight text-white nb:text-[clamp(3rem,15vh,7rem)]">
             {["Kauê", "Victor"].map((word, i) => (
               <span key={word} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
@@ -114,7 +121,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.9 }}
-            className="hero-text-mobile mt-6 max-w-md text-base font-bold md:text-lg md:font-normal md:text-neutral-300"
+            className="hero-text-mobile mt-6 max-w-md text-base font-bold md:text-lg md:font-normal md:text-neutral-300 nb:mt-4 nb:text-base"
           >
             {/* textos em src/data/i18n.ts (hero.subtitleMobile / hero.subtitle) */}
             <span className="md:hidden">{t.hero.subtitleMobile}</span>
