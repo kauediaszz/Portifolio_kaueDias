@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import type { Project } from "@/data/projects";
+import { useLang } from "@/lib/i18n";
 import TechIcons from "./TechIcons";
 import ProjectGallery, { ImagePlaceholder } from "./ProjectGallery";
 
@@ -12,14 +13,16 @@ export type CardMode = "normal" | "expanded" | "collapsed";
 const spring = { type: "spring", stiffness: 160, damping: 24 } as const;
 
 function StatusBadge() {
+  const { t } = useLang();
   return (
     <span className="shrink-0 rounded-full bg-violet/20 px-2.5 py-0.5 text-xs font-semibold text-violet">
-      Em andamento
+      {t.projects.inProgress}
     </span>
   );
 }
 
 function GithubLink({ href }: { href: string }) {
+  const { t } = useLang();
   return (
     <a
       href={href}
@@ -28,7 +31,7 @@ function GithubLink({ href }: { href: string }) {
       onClick={(e) => e.stopPropagation()}
       className="inline-flex w-fit shrink-0 items-center gap-1 rounded-md border border-white/20 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
     >
-      Ver no GitHub ↗
+      {t.projects.github} ↗
     </a>
   );
 }
@@ -43,20 +46,21 @@ function Description({ text, clamp }: { text: string; clamp?: boolean }) {
 }
 
 function Cover({ project }: { project: Project }) {
+  const { t } = useLang();
   const cover = project.images[0];
   return (
     <div className="relative h-full w-full overflow-hidden">
       {cover ? (
         <Image
           src={cover}
-          alt={`Capa do projeto ${project.name}`}
+          alt={`${t.projects.cover} ${project.name}`}
           fill
           quality={85}
           sizes="(min-width: 768px) 25vw, 100vw"
           className="object-cover object-top"
         />
       ) : (
-        <ImagePlaceholder label="Imagem em breve" />
+        <ImagePlaceholder label={t.projects.imageSoon} />
       )}
     </div>
   );
@@ -67,6 +71,7 @@ function WindowBar({ compact, onClose, moving }: { compact?: boolean; onClose?: 
   const dot = compact ? "h-2.5 w-2.5 text-[6px]" : "h-4 w-4 text-[9px]";
   // só a primeira bolinha tem ícone; as outras ficam vazias
   const icons = ["✕", "", ""];
+  const { t } = useLang();
 
   return (
     <div className="shrink-0">
@@ -80,7 +85,7 @@ function WindowBar({ compact, onClose, moving }: { compact?: boolean; onClose?: 
                 e.stopPropagation();
                 onClose();
               }}
-              aria-label="Fechar projeto"
+              aria-label={t.projects.close}
               className={`flex ${dot} items-center justify-center rounded-full border border-white/40 leading-none text-white/70 transition-colors hover:border-violet hover:bg-violet hover:text-white`}
             >
               {icon}
@@ -156,7 +161,9 @@ type Props = {
 };
 
 export default function ProjectCard({ project, index, mode, mobile, onSelect, onClose }: Props) {
+  const { lang, t } = useLang();
   const inProgress = !project.github;
+  const description = lang === "en" ? project.descriptionEn : project.description;
   const tilt = [-2.5, -1, 1, 2.5, -1.5][index % 5];
   const interactive = mode !== "expanded";
 
@@ -181,7 +188,7 @@ export default function ProjectCard({ project, index, mode, mobile, onSelect, on
       role={interactive ? "button" : undefined}
       tabIndex={interactive ? 0 : undefined}
       aria-expanded={mode === "expanded"}
-      aria-label={interactive ? `Abrir projeto ${project.name}` : undefined}
+      aria-label={interactive ? `${t.projects.open} ${project.name}` : undefined}
       onClick={interactive ? onSelect : undefined}
       onKeyDown={(e) => {
         if (interactive && (e.key === "Enter" || e.key === " ")) {
@@ -228,7 +235,7 @@ export default function ProjectCard({ project, index, mode, mobile, onSelect, on
               <h3 className="text-lg font-bold leading-tight text-white">{project.name}</h3>
               {inProgress && <StatusBadge />}
             </div>
-            <Description text={project.description} clamp />
+            <Description text={description} clamp />
             <div className="mt-auto">
               <TechIcons tech={project.tech} size="sm" />
             </div>
@@ -257,10 +264,10 @@ export default function ProjectCard({ project, index, mode, mobile, onSelect, on
             {/* descrição rola sozinha se for longa; ícones ficam sempre visíveis */}
             <div
               tabIndex={0}
-              aria-label="Descrição do projeto"
+              aria-label={t.projects.description}
               className="min-h-0 flex-1 overflow-y-auto pr-2 outline-none [scrollbar-color:#a78bfa33_transparent] [scrollbar-width:thin] focus-visible:ring-1 focus-visible:ring-violet"
             >
-              <Description text={project.description} />
+              <Description text={description} />
             </div>
             <div className="flex shrink-0 flex-col gap-4 border-t border-white/10 pt-4">
               <TechIcons tech={project.tech} />

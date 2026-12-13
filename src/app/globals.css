@@ -17,6 +17,22 @@ body {
   color: #f4f4f5;
 }
 
+/* Mobile: animações que entram pela lateral deixavam a página mais larga que a tela
+   (zoom out, faixa preta, menu cortado). clip corta o excesso sem quebrar o sticky do hero. */
+@media (max-width: 767px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+/* Texto do hero no mobile: roxo vivo (desktop não é afetado) */
+@media (max-width: 767px) {
+  .hero-text-mobile {
+    color: #6d28d9;
+  }
+}
+
 /* linha roxa percorrendo a borda do card de projeto aberto */
 .card-trace {
   animation: card-trace 5s linear infinite;

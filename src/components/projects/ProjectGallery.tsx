@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+import { useLang } from "@/lib/i18n";
 
 const HIDE_AFTER_MS = 4000;
 
@@ -41,12 +42,13 @@ export function ImagePlaceholder({ label }: { label: string }) {
 
 /** Galeria da carta aberta. Com uma imagem só, não mostra navegação. */
 export default function ProjectGallery({ images, name }: { images: string[]; name: string }) {
+  const { t } = useLang();
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const multiple = images.length > 1;
   const controlsVisible = useVisibleUntilIdle(multiple);
 
-  if (images.length === 0) return <ImagePlaceholder label="Imagens em breve" />;
+  if (images.length === 0) return <ImagePlaceholder label={t.projects.imagesSoon} />;
 
   const go = (step: number) => {
     setDir(step);
@@ -86,7 +88,7 @@ export default function ProjectGallery({ images, name }: { images: string[]; nam
         >
           <Image
             src={images[index]}
-            alt={`${name}: imagem ${index + 1} de ${images.length}`}
+            alt={`${name}: ${t.projects.image} ${index + 1} ${t.projects.of} ${images.length}`}
             fill
             quality={90}
             sizes="(min-width: 768px) 60vw, 100vw"
@@ -102,7 +104,7 @@ export default function ProjectGallery({ images, name }: { images: string[]; nam
             <motion.button
               key={step}
               type="button"
-              aria-label={step < 0 ? "Imagem anterior" : "Próxima imagem"}
+              aria-label={step < 0 ? t.projects.prevImage : t.projects.nextImage}
               onClick={(e) => {
                 e.stopPropagation();
                 go(step);

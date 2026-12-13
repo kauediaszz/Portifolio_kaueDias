@@ -1,15 +1,19 @@
+"use client";
+
 import { techIcons, type TechKey } from "@/data/techIcons";
+import { useLang } from "@/lib/i18n";
 
 /**
  * Ícones das tecnologias com tooltip.
  * Desktop: tooltip no hover. Mobile/teclado: tooltip ao tocar/focar o ícone.
  */
 export default function TechIcons({ tech, size = "md" }: { tech: TechKey[]; size?: "sm" | "md" }) {
+  const { t: tr } = useLang();
   const box = size === "sm" ? "h-8 w-8" : "h-10 w-10";
   const icon = size === "sm" ? "h-4 w-4" : "h-5 w-5";
 
   return (
-    <ul className="flex flex-wrap gap-2" aria-label="Tecnologias utilizadas">
+    <ul className="flex flex-wrap gap-2" aria-label={tr.projects.techUsed}>
       {tech.map((key) => {
         const t = techIcons[key];
         return (

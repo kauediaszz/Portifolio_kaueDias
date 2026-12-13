@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import NeoButton from "./NeoButton";
+import { useLang } from "@/lib/i18n";
 
 /** Botão que copia um texto e mostra "Copiado!" por 2s. */
 export default function CopyButton({ label, text, shadow }: { label: string; text: string; shadow?: string }) {
+  const { t } = useLang();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -32,17 +34,17 @@ export default function CopyButton({ label, text, shadow }: { label: string; tex
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="col-start-1 row-start-1 text-center"
             >
-              {copied ? "Copiado!" : label}
+              {copied ? t.contact.copied : label}
             </motion.span>
           </AnimatePresence>
           {/* reserva o espaço do texto maior pra não mudar o tamanho do botão */}
           <span aria-hidden className="invisible col-start-1 row-start-1">
-            {label.length >= "Copiado!".length ? label : "Copiado!"}
+            {label.length >= t.contact.copied.length ? label : t.contact.copied}
           </span>
         </span>
       </NeoButton>
       <span className="sr-only" aria-live="polite">
-        {copied ? "E-mail copiado" : ""}
+        {copied ? t.contact.copiedSr : ""}
       </span>
     </>
   );

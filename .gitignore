@@ -2,3 +2,9 @@ node_modules
 .next
 next-env.d.ts
 *.tsbuildinfo
+
+# arquivos pessoais / rascunho (não vão pro GitHub)
+imagens/
+doc.txt
+spec
+pendentes.md

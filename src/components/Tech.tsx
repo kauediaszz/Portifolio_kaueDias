@@ -4,10 +4,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { techGroups } from "@/data/content";
 import { techIcons } from "@/data/techIcons";
+import { useLang } from "@/lib/i18n";
 import NeoButton from "./NeoButton";
 import Reveal from "./Reveal";
 
 export default function Tech() {
+  const { t } = useLang();
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const group = techGroups[index];
@@ -21,9 +23,9 @@ export default function Tech() {
     <section id="tecnologias" className="bg-brand px-6 py-28 text-ink md:px-14">
       <div className="mx-auto max-w-6xl">
         <Reveal from="left">
-          <p className="font-mono text-sm uppercase tracking-widest">02 / Competências</p>
-          <h2 className="mt-3 text-5xl font-black tracking-tight md:text-7xl">
-            Tecnologias <span className="font-script font-normal italic">&amp; ferramentas</span>
+          <p className="font-mono text-sm uppercase tracking-widest">{t.tech.eyebrow}</p>
+          <h2 className="mt-3 text-4xl font-black tracking-tight md:text-7xl">
+            {t.tech.title} <span className="font-script font-normal italic">{t.tech.titleAccent}</span>
           </h2>
         </Reveal>
 
@@ -61,7 +63,7 @@ export default function Tech() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.1 + i * 0.04, duration: 0.5 }}
                       whileHover={{ y: -4, rotate: -1.5 }}
-                      className="flex items-center gap-2.5 rounded-full border-2 border-ink bg-ink/5 py-1.5 pl-1.5 pr-5 text-lg font-semibold"
+                      className="flex items-center gap-2.5 rounded-full border-2 border-ink bg-ink/5 py-1.5 pl-1.5 pr-4 text-base font-semibold md:pr-5 md:text-lg"
                     >
                       {/* fundo escuro pra cor do ícone não sumir no azul */}
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink" aria-hidden>

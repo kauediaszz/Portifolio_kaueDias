@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useLang } from "@/lib/i18n";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 
 const BLUE = "#6fa3c7";
@@ -13,6 +14,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const circleRef = useRef<SVGCircleElement>(null);
+  const { t } = useLang();
   const svgSize = useRef({ w: 1440, h: 900 });
 
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -67,7 +69,7 @@ export default function Hero() {
           <div className="relative aspect-[4/5] h-full max-w-[80%] overflow-hidden rounded-sm">
             <Image
               src="/foto.jpeg"
-              alt="Foto de Kauê Victor"
+              alt={t.hero.photoAlt}
               fill
               priority
               unoptimized
@@ -92,7 +94,7 @@ export default function Hero() {
         {/* texto */}
         <motion.div
           style={{ opacity: nameOpacity, y: nameY }}
-          className="relative z-10 flex h-full flex-col justify-end px-6 pb-24 md:ml-[40%] md:justify-center md:px-14 md:pb-0"
+          className="relative z-10 flex h-full flex-col justify-end px-6 pb-32 md:ml-[40%] md:justify-center md:px-14 md:pb-0"
         >
           <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-black leading-[0.9] tracking-tight text-white">
             {["Kauê", "Victor"].map((word, i) => (
@@ -112,9 +114,11 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease, delay: 0.9 }}
-            className="mt-6 max-w-md text-base text-neutral-300 md:text-lg"
+            className="hero-text-mobile mt-6 max-w-md text-base font-bold md:text-lg md:font-normal md:text-neutral-300"
           >
-            Oi! Bem-vindo ao meu portfólio! Aqui você poderá conhecer melhor meus projetos, experiências profissionais, habilidades e minha trajetória no desenvolvimento de software e Automação. Fique à vontade para conhecer um pouco mais sobre mim e meu trabalho!
+            {/* textos em src/data/i18n.ts (hero.subtitleMobile / hero.subtitle) */}
+            <span className="md:hidden">{t.hero.subtitleMobile}</span>
+            <span className="hidden md:inline">{t.hero.subtitle}</span>
           </motion.p>
         </motion.div>
 
@@ -128,7 +132,7 @@ export default function Hero() {
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
             className="flex flex-col items-center gap-3 whitespace-nowrap text-sm font-medium uppercase tracking-[0.2em] text-white/80 md:text-base"
           >
-          Role para continuar
+          {t.hero.scrollHint}
           <motion.span
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
